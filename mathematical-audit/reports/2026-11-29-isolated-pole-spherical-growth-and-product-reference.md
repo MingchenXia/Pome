@@ -1,0 +1,36 @@
+# Isolated-pole spherical growth and product reference — 2026-11-29
+
+Main: b6933b772f41b45918f7e25ed1afbbb1fd892272. Starting audit head: e639fa3457feb329337e9583f0ee860a3a1f0aa1. Read current AGENTS.md, documentation/proof-expansions.md, audit LATEST.md, README.md and ledger/matrix. The historical selected visits to §§6.49–50 are retained (LATEST.md entries on classical/NPP split and first limited coverage); no first-ever review claim.
+
+## POME-ISOLATED-POLE-SPHERICAL-GROWTH-001
+
+Low / verified conditional deduction (elementary quantitative estimates on the printed construction, conditional on the existing classical MA chain for the residual mass conclusion). Not a printed error.
+
+Sources: docs/sections/polynomial-iterates-and-residual-mass/index.html, blob 40c8aa7367e43ba39fca9bc1288b62aa3e9c78cc, Definition 6.49.3 (source 14E30FEA, permanent 54F98147B130, lines 90–98), Proposition 6.49.4 (737A0A7C / DDF1EA12A4BF, lines 103–133). docs/sections/isolated-singularities-with-zero-lelong-number/index.html, blob 046c83fa3c876c8a6d98642662ded103d6c78eec, Lemma 6.50.5 (53635D5D / EA0EF7A5BB47, lines 60–87), Lemma 6.50.9 (A8E2C98B / 1D1AC8862EEA, lines 112–129), Theorem 6.50.11 (5C61AE34 / 367D36FB36A0, lines 134–189).
+
+Keep exactly the printed maps, eps_j=exp(-8^(j-1))/4, M_j=2*4^j, p_j=2^(-j) log||H_j||_infty^2, W_j=max(p_j,-M_j), U=inf W_j. Put L=log(1/t) for 0<t<1 and S(t)=sup_{||zeta||_infty=t} U(zeta). Then for all sufficiently large L there are absolute positive constants c,C with
+
+    c L^(2/3) <= -S(t) <= -U(0,t) <= C L^(2/3).
+
+In fact c=1/2 works for L>=8. This is a two-sided estimate for the spherical supremum and the entire positive second-coordinate ray, not a pointwise two-sided radial estimate in all directions. The logarithmic power 2/3 is exact in the sense of comparability.
+
+Proof: Each map decreases the maximum norm on the closed unit bidisc, since ||F_eps(zeta)||<=r^2/2+r/4<=3r/4. Thus p_j<=-2^(1-j)L on the sphere of radius t. Take j=floor(log_8 L), so 8^j<=L<8^(j+1). Then p_j<=-2*4^j=-M_j and W_j=-M_j there. U<=W_j gives -U>=2*4^j > (1/2)L^(2/3) on the entire sphere. For the reverse bound choose the smallest j>=1 with 8^j>=2L; for L>=8 this implies 8^j<16L. Define L_j=-log c_j=j log 4+(8^j-1)/7 as in the text. Since j<=8^(j-1), L_j/8^j <= log(4)/8+1/7 <1/2. The printed positive-ray estimate gives ||H_j(0,t)||>=c_j t, so p_j(0,t)>=-2^(1-j)(L+L_j)>-M_j. Lemma 6.50.9 is applicable at every such t, not only the special sequence t=c_j. It yields
+
+    -U(0,t) <= 2^(1-j)(L+L_j)+2^(2-j)log 2
+              < 2*4^j+2^(2-j)log 2
+              <= 2*(16L)^(2/3)+2 log 2.
+
+The spherical supremum is at least U(0,t). These inequalities prove the claim and zero Lelong number via S(t)/log(t^2) -> 0 without selecting a special sequence. They do not imply uniform sublogarithmic behavior of U in all directions. The all-direction lower bound obtainable from (6.50.3) and 6.50.9 is weaker: choose the smallest j with 2^j>2(L+log 2), so p_j>-M_j and -U <= 2^(j+1)(L+log 2)+2^(2-j)log 2 = O(L^2). This is not asserted to be sharp. The new growth estimate is compatible with the unit classical residual mass; it is not a proof of that mass independent of the cited classical product machinery. Proposed addition after 6.50.11; no source change.
+
+## POME-ISOLATED-POLE-SEPARATED-MAX-XREF-001
+
+Low / confirmed internal reference error, verified reference repair (not a false theorem). In Corollary 6.50.14 (source BA029FA9, permanent ECF3A574075A), physical line 231 of the same blob says "The preceding theorem therefore gives" before the product identity at line 234. The immediately preceding theorem 6.50.11 constructs U in dimension two but does not give a separated maximum product. The actual input is Theorem 7.33.3 (source DE8582D3, permanent F8604F30C7C6), docs/sections/separated-maximum-monge-ampere-products/index.html, blob a859ac5637379266fa191831656f214c51676ca1, lines 40–79. Its precise hypotheses are nonnegative psh f and g in separate variable groups, with their top measures carried by their respective zero sets. At lines 222–228 of 6.50 the shifted truncations f_T,g_T satisfy these hypotheses by the swept boundary formula. Formula 7.33.4 then gives exactly the product of probability measures with no binomial factor. Replace the unlinked phrase at 231 with a link to F8604F30C7C6. The higher-dimensional conclusion is conditional on the classical continuity and sweeping inputs, not refuted. Affected dependent: Corollary 6.50.14 and any use of the higher-dimensional example. Preserve stable tags.
+
+## Direct reading and dependencies
+
+* §6.49 complete mathematical lines 7–137: triangular square-root counts also work at double roots; local degree is a product of the two local root counts; composition is globally proper so compactly supported tests pull back to compactly supported tests. The Jacobian is -zw. The factor 2^(-2j) cancels 4^j in the classical mass. The bidisc restriction need not be proper and is not used for global pushforward. The awkward repeated phrase "proper sheet-degree formula the proper hypersurface degree formula" at line 72 is a presentation observation only; the linked premise is 323D5DA3E240.
+* §6.50 complete mathematical lines 7–240: uniform r^4 lower bound, exact geometric sums, inactive cutoffs, decreasing bounded truncations, isolated-pole collar, shrinking supports, sign reversal on dividing by log(t^2), and higher-dimensional tensor-product step checked. The classical measure includes the atom; no identification with non-pluripolar mass. This is a conditional direct audit, not a new independent resolution of the zero-mass problem.
+* §7.33 complete direct reading lines 7–79: recurrence from weighted locality uses the Borel set g>f, where h-f is supported; bounded recursion is applicable. In top degree only the two indicated C terms and one mixed term survive. Tensor coefficient convergence uses local variation bounds and separated tests; the zero-set support of g's top measure allows substitution of f into hS. The symmetric second term produces exactly one copy after subtraction. No binomial coefficient is missing.
+* §7.29.5 selected dependency reread lines 47–132, blob 65666651048e9ada933a763b7d381766f8b43965, source B0311B48 / permanent 8FBB0E4DE397. The collar hypothesis is satisfied at every point of the isolated-pole domains: choose a small ball with boundary avoiding zero. The weight integrability is only asserted below top degree; the weighted reverse-mass induction passes one parameter at a time using strictly fewer Hessian factors, not a simultaneous-limit assumption. Existing bounded BT locality and decreasing continuity remain upstream inputs; the sweep formula E5EFE4D4F285 and weighted projection 9BBFC6858DCC were identified, not independently recertified.
+
+No Demailly approximation/regularization or dedicated Bergman/L2/OT/multiscale/positivity-loss proof programme was reopened. Classical local BT truncation is a different operation. No new confirmed false theorem, no demonstrated mathematical proof gap, one confirmed reference error, one quantitative deduction; zero complete transitive proof-chain certifications. No build, tests, CI, publication, source/body/registry/tag edits.
