@@ -1,3 +1,7 @@
+> **2026-11-29 — horizontal-pole binomial boundary layer.** **POME-HORIZONTAL-POLE-BINOMIAL-TV-ASYMPTOTIC-001** (low / verified conditional deduction): in 18.40.2 with Fubini–Study reference base probability and zero weight, sqrt(m) times full TV error tends to k^(q-1/2) q(1-a)^(q-1) sqrt(2a(1-a)/pi), a=c/k. Exact beta-density identity and Stirling/second-moment tail bound; bounded intermediate-space shifts and fiber lifts preserve the coefficient. No rate claimed for general weighted volume. Whole direct conditional §§18.36,18.40; selected §18.39 lines 7–148,154–232; no new confirmed error, gap or complete upstream certificate. Main b6933b772f41b45918f7e25ed1afbbb1fd892272. [Proof and exact anchors](reports/2026-11-29-horizontal-pole-binomial-boundary-layer.md). Exclusions deferred-by-user; no tests/build/CI or production edits.
+
+---
+
 > **2026-11-29 — isolated-pole spherical growth and separated maximum reference.** **POME-ISOLATED-POLE-SPHERICAL-GROWTH-001** (low / verified conditional deduction): the explicit U of 6.50.11 has exact spherical-supremum and positive-ray logarithmic growth of order (log(1/t))^(2/3), with all-direction lower estimate U>=-O(log(1/t)^2); no uniform sublogarithmic estimate in all directions claimed. **POME-ISOLATED-POLE-SEPARATED-MAX-XREF-001** (low / confirmed reference error, verified reference repair): 6.50.14 line 231 must refer to 7.33.3 (F8604F30C7C6), not the preceding theorem 6.50.11; hypotheses on shifted truncations checked, no false theorem. Whole direct conditional §§6.49–50,7.33; selected 7.29.5. Main b6933b772f41b45918f7e25ed1afbbb1fd892272. [Proof and exact anchors](reports/2026-11-29-isolated-pole-spherical-growth-and-product-reference.md). No new false theorem, demonstrated mathematical gap or complete upstream certificate; excluded programmes deferred-by-user; no tests/build/CI or production edits.
 
 ---
@@ -1201,11 +1205,11 @@ These numbers come from the contiguous reader numbering on the individual curren
 | §18.33 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
 | §18.34 | 2026-11-28-CURRENT-DIRECT-FULL; LEGACY-UNRECONCILED | Whole mathematical lines 7–450, blob 626a4c74bb7f5e6659320052c54ec29902646b61; exact complex sector and Berezin rank/gap. [Report](reports/2026-11-28-fixed-section-kernel-sector-and-spectrum.md). No transitive certification or historical first-visit claim; prior reports not fully reconciled. |
 | §18.35 | 2026-11-28-SELECTED; LEGACY-UNRECONCILED | Selected lines 14–67,113–137, blob fd1ca7e3112c41d229b3d37faff948a8012e5985; descent/isometry and conditional determinant limit; external Kähler quantization input 18.35.5 not certified or reopened. [Report](reports/2026-11-28-fixed-section-kernel-sector-and-spectrum.md). No transitive certification or historical first-visit claim; prior reports not fully reconciled. |
-| §18.36 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
+| §18.36 | 2026-11-29-CURRENT-DIRECT-FULL; LEGACY-UNRECONCILED | Whole direct conditional lines 7–115, blob f8a231d3de6115aad857e48f9700b2c48938e1f0; descent, norm and quotient equilibrium transfer, upstream SGPT equilibrium not certified. [Report](reports/2026-11-29-horizontal-pole-binomial-boundary-layer.md) |
 | §18.37 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
 | §18.38 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
-| §18.39 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
-| §18.40 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
+| §18.39 | 2026-11-29-CURRENT-SELECTED; LEGACY-UNRECONCILED | Selected only lines 7–148,154–232, blob 051e11fe6659377d04996f42d5868615b4be0d6c; pole thresholds and dimension comparison, later parts not read. [Report](reports/2026-11-29-horizontal-pole-binomial-boundary-layer.md) |
+| §18.40 | 2026-11-29-CURRENT-DIRECT-FULL; LEGACY-UNRECONCILED | Whole direct conditional lines 7–176, blob 98cfc19d7865ca3dfe27fa120dbebeef37eee799; POME-HORIZONTAL-POLE-BINOMIAL-TV-ASYMPTOTIC-001, exact reference-volume TV coefficient. [Report](reports/2026-11-29-horizontal-pole-binomial-boundary-layer.md) |
 | §18.41 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
 | §18.42 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
 | §18.43 | LEGACY-UNRECONCILED | Prior reports not fully reconciled |
