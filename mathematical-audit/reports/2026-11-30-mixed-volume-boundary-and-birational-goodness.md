@@ -1,0 +1,46 @@
+# Mixed-volume boundary passage and birational I-goodness
+
+Reviewed main: b6933b772f41b45918f7e25ed1afbbb1fd892272. Starting audit head: 59c523fce6f4f045d766aef848c1d686916a3f88. Date: 2026-11-30.
+
+## Scope
+
+Direct selected integrated reading: docs/sections/good-singularities/index.html (blob 638301f48e081c04a2d766e827b577b073acb359), lines 170–283, 355–429 (closure statements and nonexcluded interfaces), 433–880 (mixed-volume calculus), 884–984 (tail argument). The characterization's quasi-equisingular approximation proof, lines 75–165, 285–352 and the asymptotic Riemann–Roch programme from 987 onward are not certified or reopened. Direct whole historical exposition docs/sections/history--cohomology-curves-and-complex-geometry/index.html, lines 5–6, blob 4b54a9392d29716c18ac4bc41c84c8ec2d1bd586: attribution retained; not mathematical proof certification. Matrix previously marked both sections legacy-unreconciled; no historical first-visit claim. 747 distinct matrix coordinates checked; the live chapter 18 and 25 section sets (47 and 11 respectively) agree.
+
+Selected dependency interfaces, not transitive certificates: docs/tag/E535E4DC5384/index.html (16.6.10, blob 7607b6991ff9c12eee43bc6e50b95087f5de898c, lines 6–25); docs/tag/365687A6A087/index.html (13.13.4, blob 2b16e0ceeff479a875f9ec9a0d94d2092b63e518, lines 6–18); docs/tag/0E5F6133B048/index.html (13.13.11, blob 72a8505a779cdabbfacdcd587ebcad105f588dd6, lines 6–18); docs/tag/048490BEAC8C/index.html (16.4.4, blob 9e66a1fbda45995c256b709f91a6c505e6a15717, lines 6–28). The I-good characterization and analytic regularization inputs remain conditional; no work on the excluded programme.
+
+## POME-MIXED-VOLUME-BOUNDARY-POLARIZATION-001
+
+Severity low; verified conditional repair / explicit proof of implicit reductions, not a false statement. Source 733543AC / permanent 20316D4886CF (18.1.23); source 9C667FBF / permanent DF8A923E8F3E (18.1.27, lines 532–578); source FE73BC9C / permanent 24049C5AD956 (18.1.37, lines 773–795). Work throughout on connected compact Kähler manifolds, with closed positive (1,1)-currents, as in the surrounding section.
+
+Write V for mixed volume. In Definition 18.1.25 the common Kähler shift is used to extend V to zero-volume inputs. The additivity in 18.1.27(2) is abbreviated at line 578: a common epsilon shift on each summand gives a 2 epsilon shift on the sum, not epsilon. This is harmless but the following explicit squeeze resolves the boundary argument without assuming the result being proved.
+
+Fix a Kähler form w. For positive shifts let F(e) = V(T+T'+e w,T2+e w,...,Tn+e w), and G(e)=V(T+T'+2e w,T2+e w,...,Tn+e w). All arguments have positive individual volume, since their ideal envelopes dominate the original normalized potentials, and the mixed non-pluripolar expansion contains the strictly positive top mass of e w. Positive-volume additivity implies F(e) <= G(e) <= F(2e): each increase is by a nonnegative multiple of the smooth form and additivity applies (zero increments require no invocation). Therefore G(e) tends to the extended value of F. But positive-volume additivity also writes G(e) as the sum of V(T+e w,T2+e w,...) and V(T'+e w,T2+e w,...). Their limits are exactly the two extended values by Definition 18.1.25. This proves additivity even at the boundary. Positive homogeneity for lambda>0 similarly follows by squeezing the different shifts e/lambda and e between min(1,1/lambda)e and max(1,1/lambda)e; the zero case is V(e w,T2+e w,...)=e V(w,T2+e w,...), whose factor after e is uniformly bounded by mixed monotonicity after comparison with smooth large Kähler backgrounds. Symmetry and ideal-order monotonicity pass directly. This uses only 18.1.23 and the extended definition.
+
+For 18.1.37, the reduction at line 782 is not an immediate application of the definition: the pullback of a Kähler form need not be Kähler. Here is a polynomial argument that avoids that substitution. Let pi:Y->X be the modification, and fix a Kähler w on X. For every t>0 the currents Ti+t w have positive individual volume. Their pullbacks do as well, by 16.6.10 and non-pluripolar birational invariance 13.13.4, as explicitly used at lines 785–794. Apply the positive-volume case of 18.1.37 to the shifted tuple:
+    
+    V_Y(pi* T1+t pi* w,...,pi* Tn+t pi* w)
+    = V_X(T1+t w,...,Tn+t w).
+
+By the extended multilinearity and homogeneity just justified, both sides are polynomials in t with nonnegative finite coefficients, despite pi* w being only semipositive. Equality for every t>0 implies equality at t=0. No change of perturbation cone or interchange of unrelated limits is required. This supplies the general-case reduction, conditional on the stated internal inputs.
+
+There is also a precise locator/hypothesis mismatch in 18.1.27(5), line 628 (source clause AEEB7447 / permanent DF8A923E8F3E). Its hyperlink to 18.1.23(5), clause 046946BD, invokes the *positive individual volume* monotonicity, although T2,...,Tn may have zero volume. The already established 18.1.27(4), general monotonicity at lines 550–555, is the appropriate dependency. Proposed reference correction only; the countable-divisor proof then works as printed. The tail has cohomology tending to zero by continuity of the current-to-class pairing in finite-dimensional cohomology, so its Kähler perturbation is indeed Kähler for sufficiently large N. No new false theorem.
+
+Affected direct dependents include 18.1.31–32 (uniform perturbation/continuity), 18.1.39 (pushforward) and 18.1.41 (I-goodness). The complete chains through 18.1.23 and the I-good characterization are not certified.
+
+## POME-IGOOD-PUSHFORWARD-ZERO-MASS-SHIFT-001
+
+Severity low; verified conditional repair of an implicit reduction, not a counterexample. Corollary 18.1.41, source 2D481231 / permanent 1F0FA3B61EBC, lines 855–880. Lemma 18.1.8, source C0A78EE5 / permanent 22BB587E13F8, lines 186–223; Definition 18.1.5 at 170–173. The corollary states that the pushforward of an I-good positive closed current under a proper bimeromorphic morphism is I-good, without assuming positive non-pluripolar mass. Its proof starts at line 861 by assuming strictly positive mass.
+
+For a closed positive current T=theta+dd^c phi on X and a modification pi:X->Z, fix a Kähler form eta on Z. Set T_t=T+t pi*eta for t>0. This is still positive closed, and its non-pluripolar top mass is at least t^n integral_X (pi*eta)^n=t^n integral_Z eta^n>0 by multilinearity and positivity, even if T has zero mass. The potential is still phi in the smooth shifted background. I-goodness depends on the potential, not the positive-mass background: for any two admissible smooth backgrounds with positive mass, choose a common large Kähler form dominating both by Kähler differences and apply Lemma 18.1.8 twice. Thus T_t is I-good.
+
+The printed positive-mass argument applies to T_t and shows pi_*T_t is I-good. By proper change of variables for smooth eta off the exceptional set, pi_*pi*eta=eta as currents. Hence pi_*T_t=pi_*T+t eta; any global potential of pi_*T in a smooth representative also represents pi_*T_t in the shifted representative. The definition of I-goodness only requires one admissible positive-mass background, which this shifted background supplies. Therefore pi_*T is I-good even when its unshifted non-pluripolar mass is zero. No continuity of zero-mass model potentials or regularization is used in this reduction. The positive-mass argument remains conditional on 18.1.39 and 13.13.4.
+
+## Additional checks and limits
+
+The tail construction in 18.1.42 (884–984) uses directed infima and the printed monotone-model net theorem, not a countable cofinal index set; its positive-volume hypothesis is explicitly enforced by the limit model below the tail envelope. The common epsilon perturbation argument then uses 18.1.31 uniformly in fixed cohomology classes. No new finding or independent certificate is claimed for that proof.
+
+For 18.1.38 (803–826), the support theorem is an actual input, not attribution: positivity of the exceptional difference follows because the nondivisorial current has zero trace on the exceptional analytic set, and the pullback agrees off that set. Identifying the resulting closed positive supported current with a finite sum of exceptional divisors requires the support theorem and Siu decomposition. The external DemBook Section 8 citation is recorded as an interface; a stable internal replacement has not been verified in this run.
+
+The proof of 18.1.27(6) uses 16.4.4 for positive-volume perturbed ideal-model potentials; the mass part of 16.4.4 does not require positive mass of the limit, unlike its valuation-convergence assertion. This distinction is necessary at the boundary. The lower valuation bound in 18.1.27(6) follows from pointwise order, not from the positive-limit valuation assertion.
+
+No new false printed mathematical statement; two explicit conditional proof repairs and one locator/hypothesis correction. No new whole mathematical section, one whole historical exposition, selected §18.1, four premise interfaces. No complete upstream-chain certificate; no tests, build, CI, publication or source edits. Demailly approximation, regularization and the dedicated Bergman/L2/OT/multiscale/positivity-loss programme remain deferred-by-user, not resolved.
