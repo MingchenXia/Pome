@@ -1,0 +1,56 @@
+# Coherent discrete jet interpolation and its topological nonsplitting boundary
+
+Date: 2026-11-29. Reviewed main: `b6933b772f41b45918f7e25ed1afbbb1fd892272`.
+Audit starting head: `59d333886749ae079727ec1638b9427973acc0f7`.
+
+## POME-COHERENT-DISCRETE-JET-NONSPLITTING-001
+
+Severity: low. Status: **verified conditional deduction**, not a false printed theorem or proof gap. The new deduction concerns the consequences of the printed coherent vanishing and section topology theorems; their analytic upstream inputs are not certified here.
+
+Primary integrated source: `docs/sections/convex-neighborhoods-and-coherent-vanishing--coherent-sections-and-stein-vanishing/index.html`, blob `b25b9fd626fe95865e728c2f180eadb84c00b44b`.
+
+- Theorem 9.51.13, source 97CC369E, permanent 5F4DB7E4B26B, lines 295–316 (especially 307–315): strongly 1-complete countable-basis analytic spaces, possibly nonreduced, have vanishing positive coherent cohomology and local generation.
+- Theorem 9.51.5, source 8189C5F6, permanent 569E973DEFD9, lines 113–128: intrinsic Hausdorff Fréchet section topology and continuous morphisms/restrictions/gluing.
+- Corollary 9.51.6, source 610A22A6, permanent AF9753BBA4F0, lines 133–144: closed coherent subsheaf and compact restriction.
+- Proposition 2.12.1, permanent 71B16A3EF23E, `docs/sections/open-maps-nuclear-spaces-and-inverse-limits--open-maps-compact-perturbations-and-finite-cohomology/index.html`, blob `dd12ea5ca837e3ec507930eeed8a0eb38bd3f6a4`, lines 14–25: Fréchet open mapping.
+
+### Statement and proof
+
+Let X satisfy the strongly 1-complete hypotheses of Theorem 9.51.13 with empty exceptional set. Let F be any coherent O_X-module, D a closed discrete subset of the underlying space, and let m_x be a finite nonnegative integer for each x in D. Use the full analytic local ring (not its reduction), and put
+
+    J_x = F_x / (maximal_ideal_x)^(m_x+1) F_x.
+
+The simultaneous jet map
+
+    e : F(X) -> product_{x in D} J_x
+
+is a continuous open linear surjection for the product of the usual finite-dimensional complex vector-space topologies. Its kernel is the global sections of a coherent submodule and has its induced topology. In particular, the jet target identifies topologically with the quotient of F(X) by this kernel.
+
+Proof. D is at most countable because X has a countable basis and D is discrete. Define a subsheaf I of O_X by the stalk prescription I_x = (maximal_ideal_x)^(m_x+1) at points of D and I_y = O_{X,y} elsewhere. This is a genuine coherent ideal: near each x in D choose a neighborhood meeting D only at x, take the corresponding power of the coherent ideal of x (constructed in 9.51.13 lines 309–315), and away from the closed set D take O_X. These local sheaves agree on overlaps because the point ideal is the unit ideal off its point. Coherent products are coherent images of tensor products, or directly of the finite local generator tuples and their coherent relations. Thus G = IF is coherent and F/G is coherent. The stalks of F/G are zero off D and equal J_x at x in D. Each J_x is finite dimensional: local finite generation reduces to the quotient of a local analytic ring by a finite power of its maximal ideal, which has finite-dimensional ambient Taylor jet space as a surjective image. This argument retains nilpotent actions.
+
+For a sheaf with this support, global sections identify algebraically with the full product of its stalks on D: choose disjointness from all other points locally at each x, lift the specified germ to a local section, and use zero sections on X minus D. On overlaps disjoint from the support, all sections vanish; on any overlap containing x, equality of germs at x and vanishing elsewhere gives equality. Sheaf gluing produces the section, with no boundedness or summability condition on the family. The exact sequence 0 -> G -> F -> F/G -> 0 and H^1(X,G)=0 from 9.51.13 give surjectivity of e. Each coordinate is continuous by the finite-jet germ continuity in 9.51.5 lines 119–123 (or the quotient of local free sections); hence e is continuous. Its target is Fréchet by countability of D. Proposition 2.12.1 makes the map open, and 9.51.6 gives the asserted closed kernel topology. This proves the claimed identification.
+
+Now additionally suppose X is a connected complex manifold and F is the sheaf of a positive-rank holomorphic vector bundle E. If D is finite, e has a continuous linear right inverse: lift any basis of its finite-dimensional target and extend linearly. If D is infinite, e has **no continuous linear right inverse**. Suppose S were one. Choose a coordinate ball with compact closure K inside a bundle trivialization, with nonempty interior. The seminorm p(s)=sup_K |s| is continuous on E(X), by restriction and the local free-section topology. Continuity of p composed with S at zero gives a product zero-neighborhood restricting only a finite set A of coordinates, on which p(Sv)<1. For every v with v_x=0 on A, all scalar multiples of v lie in that neighborhood. Homogeneity forces p(Sv)=0. Thus Sv vanishes on the interior of K, and the identity theorem for local holomorphic coefficients, propagated on the connected manifold, gives Sv=0. But choose v supported at any x in D minus A with nonzero jet there (a nonzero value in E_x modulo the maximal ideal suffices). Then eSv=v contradicts Sv=0. Equivalently the closed kernel cannot have a continuous linear projection: if it did, its closed complementary subspace would be Fréchet and the restriction of e to that complement a continuous bijection, with continuous inverse by open mapping. Conversely a continuous linear right inverse gives a continuous projection I-Se onto the kernel.
+
+This shows precisely why the open surjection supplied by coherent vanishing must not be silently replaced by a continuously split interpolation operator. No nonlinear selection assertion is made. The nonsplitting proof is restricted to vector bundles on connected manifolds; general coherent modules can have discrete support, where it would be false (the evaluation can be an isomorphism).
+
+### Comparison and proposed addition
+
+Proposition 9.13.1 (permanent 36B688C7F361, `docs/sections/holomorphic-hulls-and-domains-of-holomorphy/index.html`, blob `f2bbaea02a3b85847acc503b83d0cf4dfa11e9d0`, line 17) proves scalar value interpolation on holomorphically convex open subsets of C^n, along with a smooth PSH exhaustion. Its hypotheses and method differ: retain it, not a duplicate to delete. The present deduction allows arbitrary nonuniform jet orders, coherent modules and nonreduced spaces under strong 1-completeness, and records the functional-analytic obstruction. No claim that every holomorphically convex manifold is strongly 1-complete is needed. Propose an optional corollary immediately after 9.51.13, without changing any permanent tags. No existing dependent is refuted; future section-space interpolation or lifting arguments should use the open quotient, not an assumed continuous linear splitting.
+
+## Direct review and limits
+
+Current integrated §9.51: physical lines 7–38, 63–328 read and directly checked subject to the stated upstream inputs; lines 43–57 read as a dependency statement and method boundary only, not a review or completion of the weighted analytic existence proof. Historic first visit not asserted.
+
+- 9.51.1 (95172CE64D2D): the infimum radius is positive at every point by the lower-semicontinuity neighborhood bound; Lipschitz constant 1/100 controls intersecting radii by 101/99. The disjoint-ball packing constant 4*1.03/0.97 is strictly less than 5. Local finiteness is obtained by packing in a fixed small neighborhood with a positive lower radius bound. Degree bound is cover order minus one; conditional on the cited Čech comparison.
+- 9.51.3–4 (B785192891F0, 74FAA5CBDAB7): the finite ambient presentation retains the nonreduced ideal rather than its radical. The dimension shifts use actual coherent kernels; last kernel need not be free. For k>=q the shifts only use free vanishing in degrees >=q. The Euclidean compact-exception upgrade and strongly q-complete neighborhood premise are used conditionally.
+- 9.51.5–7: finite-dimensional jet closure, intrinsic germ topology, closed graph, countable gluing, and compact restriction on relatively compact opens were checked. The compactness proof requires a compact image of a zero neighborhood, not merely bounded-set compactness. Finite intersections of acyclic patches are treated by the sum of nonnegative proper exhaustions and local common embeddings.
+- 9.51.8–10: inverse-limit cochains use surjective coordinate projections, not assumed closed boundary spaces. Mayer–Vietoris is the cone with differential (da,ra-db), whose square is zero; openness follows from the Fréchet cycle-space map. Compact coherent finiteness requires the actual compact cochain restriction between smaller and larger covers.
+- 9.51.11–14: finite small bump perturbations preserve the same positive Hessian subspaces; the reciprocal-boundary functions are exhaustive and the Runge sublevel construction uses the same positive subspaces. Finiteness/Hausdorffness is obtained from compact surjective cohomology maps *before* density is used to kill the connecting map. The inverse-limit step uses dense degree q-1 and bijective degree >=q transitions; no Hausdorffness of degree q-1 is assumed. No newly demonstrated printed error or proof gap in this direct conditional review.
+
+Selected premise checks:
+- `docs/sections/convex-neighborhoods-and-coherent-vanishing--convex-functions-near-analytic-subspaces/index.html` blob `9e940da0044eb3d6f16b470c0db81106506c93eb`: 9.49.8 (9EBE244C8709) lines 158–160, 9.49.10 (4D18CC58062C) lines 229–235, exact ambient-neighborhood/Runge scope.
+- `docs/sections/convex-neighborhoods-and-coherent-vanishing--bundle-cohomology-on-strongly-convex-exhaustions/index.html` blob `dad21663dd676575d42f1b996e7c900285ec878c`: 9.50.5 (8AB8E8F1EBBE), lines 89–93; 9.50.8 (7B8A55FF470A), line 161, statements only, not their analytic estimate proofs.
+- `docs/sections/open-maps-nuclear-spaces-and-inverse-limits--cohomology-of-countable-inverse-limits/index.html` blob `30e6e5800601450ce52d9c01dc5abea06a403d6e`: 2.14.6 (10E2183C49C3), lines 123–135, clauses (1)–(4) match the dense/surjective projection hypotheses. 2.12.5 (D8E2BCEBC75D), lines 102–114 in the previously identified §2.12 blob, provides compact finiteness and openness.
+
+The complete analytic estimates cited by the coherent vanishing proof, including 6.26.5 and the weighted constructions, are left as upstream premises, without reopening the user's excluded approximation/L2 programme. All preexisting deferred findings remain deferred-by-user, neither resolved nor certified. Other internal analytic module coherence, acyclic-cover and ambient-neighborhood proofs are not transitively re-certified. No builds, tests, CI, production source/registry edits or website publication performed. The chapter 9 TOC was compared to the current matrix (77 exact section coordinates); 747 unique matrix rows preserved. One conditional deduction; one principal selected section; zero newly demonstrated false theorems or proof gaps; zero complete upstream chain certifications.
